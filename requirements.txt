@@ -1,0 +1,11 @@
+# What Streamlit Community Cloud installs (it reads this file from the repo root).
+# The ML stack uses floors rather than exact pins on purpose: model.joblib is a pickle written by
+# the notebook's scikit-learn in Colab, and Cloud must install the same or a newer build so that
+# pickle loads. The floors are the versions the project was built and tested on.
+# pandas is held below 3 because the app was tested against pandas 2.x.
+streamlit==1.65.0
+pandas>=2.3,<3
+numpy>=2.2,<3
+scikit-learn>=1.7,<2
+scipy>=1.15,<2
+joblib>=1.6

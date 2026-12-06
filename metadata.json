@@ -1,0 +1,202 @@
+{
+  "trained_at": "2026-12-06 16:57:08.954741",
+  "rows": 16006,
+  "split": {
+    "train": 11197,
+    "validation": 2447,
+    "test": 2362
+  },
+  "classes": [
+    "Mobility - Roads, Footpaths and Infrastructure",
+    "Garbage and Unsanitary Practices",
+    "Street Lighting",
+    "Traffic and Road Safety",
+    "Yellow Spot",
+    "Animal Husbandry",
+    "Pollution",
+    "Others",
+    "Water Supply and Services",
+    "Sewerage Systems",
+    "Rare (small classes)",
+    "Electricity and Power Supply",
+    "Crime and Safety",
+    "Storm Water Drains",
+    "Community Infrastructure and Services",
+    "Parks & Recreation",
+    "Trees and Saplings"
+  ],
+  "class_counts": {
+    "Mobility - Roads, Footpaths and Infrastructure": 5184,
+    "Garbage and Unsanitary Practices": 3984,
+    "Street Lighting": 1497,
+    "Traffic and Road Safety": 967,
+    "Yellow Spot": 942,
+    "Animal Husbandry": 859,
+    "Pollution": 437,
+    "Others": 345,
+    "Water Supply and Services": 339,
+    "Sewerage Systems": 301,
+    "Rare (small classes)": 256,
+    "Electricity and Power Supply": 241,
+    "Crime and Safety": 154,
+    "Storm Water Drains": 137,
+    "Community Infrastructure and Services": 132,
+    "Parks & Recreation": 128,
+    "Trees and Saplings": 103
+  },
+  "target_accuracy": 0.95,
+  "threshold": 0.9828683997247795,
+  "validation_coverage": 0.5627298733142624,
+  "test_coverage_at_threshold": 0.5643522438611346,
+  "test_accuracy_on_routed": 0.9452363090772693,
+  "test_accuracy_overall": 0.8005927180355631,
+  "test_top3_accuracy": 0.9267569856054191,
+  "roc_auc_macro": 0.9333832368863643,
+  "routing_curve": [
+    {
+      "auto_routed_share": 1.0,
+      "accuracy_on_routed": 0.801
+    },
+    {
+      "auto_routed_share": 0.9,
+      "accuracy_on_routed": 0.85
+    },
+    {
+      "auto_routed_share": 0.8,
+      "accuracy_on_routed": 0.898
+    },
+    {
+      "auto_routed_share": 0.7,
+      "accuracy_on_routed": 0.92
+    },
+    {
+      "auto_routed_share": 0.6,
+      "accuracy_on_routed": 0.937
+    },
+    {
+      "auto_routed_share": 0.5,
+      "accuracy_on_routed": 0.951
+    },
+    {
+      "auto_routed_share": 0.4,
+      "accuracy_on_routed": 0.962
+    },
+    {
+      "auto_routed_share": 0.3,
+      "accuracy_on_routed": 0.965
+    }
+  ],
+  "model_scores": [
+    {
+      "model": "logistic regression",
+      "week": "4",
+      "accuracy": 0.8001693480101609,
+      "precision_macro": 0.6547292722212327,
+      "recall_macro": 0.590484150510329,
+      "f1_macro": 0.6132813957085346,
+      "f1_weighted": 0.791163521213432,
+      "train_accuracy": 0.988,
+      "note": "C=4, max_iter=300"
+    },
+    {
+      "model": "SVC (linear kernel)",
+      "week": "extra",
+      "accuracy": 0.781541066892464,
+      "precision_macro": 0.6112319764952228,
+      "recall_macro": 0.5988649298517343,
+      "f1_macro": 0.6011272387367756,
+      "f1_weighted": 0.7768398058567088,
+      "train_accuracy": 0.988,
+      "note": "support vector machine, named as extra credit in week 11"
+    },
+    {
+      "model": "MultinomialNB",
+      "week": "7",
+      "accuracy": 0.7955122777307366,
+      "precision_macro": 0.6870696748310907,
+      "recall_macro": 0.5354927514164262,
+      "f1_macro": 0.5664279944178096,
+      "f1_weighted": 0.7786104557488591,
+      "train_accuracy": 0.868,
+      "note": "the right NB for word counts"
+    },
+    {
+      "model": "gradient boosting (300 terms)",
+      "week": "extra",
+      "accuracy": 0.7743437764606266,
+      "precision_macro": 0.6185509605668267,
+      "recall_macro": 0.5380953666797019,
+      "f1_macro": 0.5605772574644314,
+      "f1_weighted": 0.760247491035597,
+      "train_accuracy": 0.822,
+      "note": "needs dense input: 300 chi2-selected terms"
+    },
+    {
+      "model": "random forest (60 trees)",
+      "week": "6",
+      "accuracy": 0.7840812870448772,
+      "precision_macro": 0.681885405254871,
+      "recall_macro": 0.5019924895710665,
+      "f1_macro": 0.5403841010805367,
+      "f1_weighted": 0.7636269011217173,
+      "train_accuracy": 0.989,
+      "note": "n_estimators=60"
+    },
+    {
+      "model": "decision tree (unlimited depth)",
+      "week": "6",
+      "accuracy": 0.7375105842506351,
+      "precision_macro": 0.5401776902554922,
+      "recall_macro": 0.5433748075507293,
+      "f1_macro": 0.537866373751344,
+      "f1_weighted": 0.7320524033856233,
+      "train_accuracy": 0.989,
+      "note": "grown until pure: compare train and test accuracy"
+    },
+    {
+      "model": "decision tree (max_depth=30)",
+      "week": "6",
+      "accuracy": 0.724809483488569,
+      "precision_macro": 0.5681185096996498,
+      "recall_macro": 0.4851145430546752,
+      "f1_macro": 0.50621989038261,
+      "f1_weighted": 0.7103289087868342,
+      "train_accuracy": 0.837,
+      "note": "depth limited"
+    },
+    {
+      "model": "KNN (k=25, cosine, scaled)",
+      "week": "5",
+      "accuracy": 0.7277730736663844,
+      "precision_macro": 0.6106515905776723,
+      "recall_macro": 0.38946483000830384,
+      "f1_macro": 0.43783838899396654,
+      "f1_weighted": 0.6960001792738281,
+      "train_accuracy": 0.769,
+      "note": "K from the elbow loop; trained on 11,197 rows"
+    },
+    {
+      "model": "GaussianNB (numeric features)",
+      "week": "7",
+      "accuracy": 0.32049110922946655,
+      "precision_macro": 0.09898707136780939,
+      "recall_macro": 0.09939405962052349,
+      "f1_macro": 0.0864685863328697,
+      "f1_weighted": 0.2494422016361806,
+      "train_accuracy": 0.309,
+      "note": "cannot take sparse counts; given length, hour, year instead"
+    },
+    {
+      "model": "majority class (baseline)",
+      "week": "baseline",
+      "accuracy": 0.331922099915326,
+      "precision_macro": 0.01952482940678388,
+      "recall_macro": 0.058823529411764705,
+      "f1_macro": 0.02931827530758012,
+      "f1_weighted": 0.16543351960178995,
+      "train_accuracy": 0.316,
+      "note": "no learning at all"
+    }
+  ],
+  "source": "I Change My City complaints log 2019-2022, Janaagraha via OpenCity, CC BY-SA"
+}
